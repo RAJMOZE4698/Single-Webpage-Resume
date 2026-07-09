@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Moze | Dev Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <style>
+        :root {
+            --darkBg: #0f172a;
+            --panelBg: #1e293b;
+            --primaryTint: #6366f1;
+            --gradEffect: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --brightText: #f8fafc;
+            --dimText: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--darkBg);
+            color: var(--brightText);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .brand-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: var(--gradEffect);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .menu-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .menu-links a {
+            color: var(--dimText);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s ease-color;
+        }
+
+        .menu-links a:hover {
+            color: var(--brightText);
+        }
+
+        
+        .intro-wrapper {
+            min-height: 100vh;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .main-bio {
+            max-width: 720px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .status-badge {
+            background: rgba(99, 102, 241, 0.12);
+            color: #818cf8;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .main-bio h1 {
+            font-size: 3.8rem;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .main-bio h1 span {
+            background: var(--gradEffect);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .main-bio p {
+            color: var(--dimText);
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+        }
+
+       
+        .actions-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .custom-btn {
+            padding: 12px 26px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+
+        .btn-fill {
+            background: var(--gradEffect);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-fill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: var(--brightText);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        
+        .ambient-orb {
+            position: absolute;
+            right: -5%;
+            top: 10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .heading-style {
+            font-size: 2rem;
+            margin-bottom: 45px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .heading-style::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background: var(--primaryTint);
+        }
+
+        .about-split {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+        }
+
+        .bio-para p {
+            color: var(--dimText);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .stack-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .tech-pill {
+            background: var(--panelBg);
+            padding: 20px 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: 0.25s transform;
+        }
+
+        .tech-pill:hover {
+            transform: translateY(-4px);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+       .tech-pill i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #8b5cf6;
+    display: block;
+}
+
+        .tech-pill span {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Timeline setup */
+        .history-track {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .history-track::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .track-block {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .track-node {
+            position: absolute;
+            left: -35px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #6366f1;
+            box-shadow: 0 0 8px #6366f1;
+        }
+
+        .track-card {
+            background: var(--panelBg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .track-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .track-card .location {
+            color: #818cf8;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .track-card .timeframe {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.06);
+            padding: 3px 8px;
+            border-radius: 4px;
+            color: var(--dimText);
+            margin-bottom: 12px;
+        }
+
+        .track-card p {
+            color: var(--dimText);
+            font-size: 0.95rem;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .work-box {
+            background: var(--panelBg);
+            border-radius: 14px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s all;
+        }
+
+        .work-box:hover {
+            transform: translateY(-6px);
+            border-color: rgba(168,85,247,0.3);
+        }
+
+        .work-meta h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .work-meta p {
+            color: var(--dimText);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .tag-row span {
+            background: rgba(255,255,255,0.05);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .repo-link {
+            color: var(--brightText);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .repo-link:hover {
+            color: #818cf8;
+        }
+
+        .connect-cta {
+            background: linear-gradient(135deg, rgba(30,41,59,0.4) 0%, rgba(15,23,42,0.7) 100%);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            max-width: 850px;
+            margin: 40px auto 0 auto;
+        }
+
+        .connect-cta h3 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .connect-cta p {
+            color: var(--dimText);
+            max-width: 550px;
+            margin: 0 auto 30px auto;
+        }
+
+        .socials-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .site-footer {
+            margin-top: 80px;
+            padding: 30px 0;
+            text-align: center;
+            color: var(--dimText);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+        }
+
+
+        @media (max-width: 900px) {
+            .about-split { grid-template-columns: 1fr; gap: 40px; }
+            .main-bio h1 { font-size: 2.8rem; }
+            section { padding: 60px 5%; }
+            .top-nav { padding: 15px 5%; }
+        }
+
+        @media (max-width: 480px) {
+            .menu-links { display: none; }
+            .main-bio h1 { font-size: 2.2rem; }
+            .actions-row { flex-direction: column; }
+            .custom-btn { justify-content: center; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orb"></div>
+
+    <nav class="top-nav">
+        <div class="brand-logo">RM.codes</div>
+        <ul class="menu-links">
+            <li><a href="#about-me">Profile</a></li>
+            <li><a href="#timeline">Journey</a></li>
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#contact">Connect</a></li>
+        </ul>
+    </nav>
+
+    <header class="intro-wrapper">
+        <div class="main-bio">
+            <span class="status-badge">Building Modern Web Applications.</span>
+            <h1>I'm <span>Raj Moze</span>,a Computer Engineering Student and Frontend Developer.</h1>
+            <p>I develop modern, responsive web applications with a focus on clean code, intuitive user experiences, and continuous learning. Explore my projects, technical skills, and professional journey below.</p>
+            
+            <div class="actions-row">
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="custom-btn btn-fill">
+                    <i class="fab fa-github"></i> View GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/raj-moze-977866225/" target="_blank" class="custom-btn btn-outline">
+                    <i class="fab fa-linkedin"></i> View LinkedIn
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about-me">
+        <h2 class="heading-style">Engineering Profile</h2>
+        <div class="about-split">
+            <div class="bio-para">
+                <p>I handle software development from structural database modeling up to the visual layout deployment. My approach focuses on reducing algorithmic complexity, optimizing system load speeds, and keeping codebase layouts entirely modular.</p>
+                <p>Most of my codebase deployments and direct experimental works are version-controlled publicly on my GitHub repository. My industrial updates and network updates go straight through to LinkedIn.</p>
+            </div>
+            
+            <div class="stack-box">
+    <div class="tech-pill">
+        <i class="devicon-html5-plain"></i>
+        <span>HTML5</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-css3-plain"></i>
+        <span>CSS3</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-javascript-plain"></i>
+        <span>JavaScript</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-python-plain"></i>
+        <span>Python</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-c-plain"></i>
+        <span>C Programming</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-git-plain"></i>
+        <span>Git</span>
+    </div>
+
+    <div class="tech-pill">
+        <i class="devicon-mysql-plain"></i>
+        <span>MySQL</span>
+    </div>
+</div>
+    </section>
+
+    <section id="timeline">
+        <h2 class="heading-style">Experience Matrix</h2>
+        <div class="history-track">
+            
+<div class="track-block">
+                <div class="track-node"></div>
+                <div class="track-card">
+<h4>Web Developer Intern </h4>
+                    <div class="location">UNIFIED MENTOR PVT. LTD.</div>
+                    <div class="timeframe">Ongoing</div>
+       <p> Contributing to the development of responsive and user-friendly web applications using HTML, CSS, and JavaScript. Collaborating with mentors on real-world projects, optimizing website performance, and following industry-standard development practices.</p>
+                </div>
+            </div>
+       
+            <div class="track-block">
+                <div class="track-node"></div>
+                <div class="track-card">
+                    <h4>Independent Frontend Developer</h4>
+                    <div class="location">GitHub Repositories & Open Source Work</div>
+                    <div class="timeframe">Ongoing</div>
+                    <p>Managing structural version controls, building custom utility microservices, testing custom REST frameworks, and pushing functional logic changes live.</p>
+                </div>
+            </div>
+
+            <div class="track-block">
+                <div class="track-node"></div>
+                <div class="track-card">
+                    <h4>Computer Science Studies</h4>
+                    <div class="location">Engineering Foundation Academics</div>
+                    <div class="timeframe">Graduated</div>
+                    <p>Focused studies around core OOP concepts, system architecture flow charts, data arrays, processing algorithms, and standard computing paradigms.</p>
+                </div>
+            </div>
+<div class="track-block">
+                <div class="track-node"></div>
+                <div class="track-card">
+<h4>Team Management</h4>
+                    <div class="location">Managing team efficiently</div>
+                    <div class="timeframe">Skilled</div>
+                    <p>Managing team for better results, deployment and progress. Supporting with AI models so performance can monitored lively.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="heading-style">Built Deployments</h2>
+        <div class="showcase-grid">
+            
+            <div class="work-box">
+                <div class="work-meta">
+                    <h4>Complaint Management system</h4>
+                    <p>A frontend project build for industries for improving there environment.</p>
+                    <div class="tag-row"><span>HTML</span><span>CSS</span><span>SQL</span><span>JS</span></div>
+                </div>
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="repo-link"><i class="fab fa-github"></i> Read Codebase</a>
+            </div>
+
+            <div class="work-box">
+                <div class="work-meta">
+                    <h4>Dynamic UI Chat Interface</h4>
+                    <p>A fast, fully client-side single-page chat interface which deals with new themes.</p>
+                    <div class="tag-row"><span>CSS</span><span>HTML</span></div>
+                </div>
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="repo-link"><i class="fab fa-github"></i> Read Codebase</a>
+            </div>
+
+            <div class="work-box">
+                <div class="work-meta">
+                    <h4>Quiz Application</h4>
+                    <p>A webpage for improving there knowledge in industries and help them in achievements.</p>
+                    <div class="tag-row"><span>HTML5</span><span>Custom CSS</span><span>JS</span><span>AI Module</span></div>
+                </div>
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="repo-link"><i class="fab fa-github"></i> Read Codebase</a>
+            </div>
+
+<div class="work-box">
+                <div class="work-meta">
+                    <h4>Smart Calculator</h4>
+                    <p>A webpage for calculations and a smart feature like to calculate a Academic's Average CGP.</p>
+                    <div class="tag-row"><span>HTML5</span><span>CSS</span><span>JS</span></div>
+                </div>
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="repo-link"><i class="fab fa-github"></i> Read Codebase</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="connect-cta">
+            <h3>Let's sync up on a project</h3>
+            <p>I am currently taking on technical collaborations, engineering open-source tasks, and new career positions. Let's talk business over my network profiles.</p>
+            <div class="socials-box">
+                <a href="https://www.linkedin.com/in/raj-moze-977866225/" target="_blank" class="custom-btn btn-fill">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com/RAJMOZE4698" target="_blank" class="custom-btn btn-outline">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <p>Handcoded by Raj Moze &copy; 2026. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
